@@ -1,0 +1,311 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
+    sans-serif;
+  background: radial-gradient(circle at top left, #273c75, #192a56 40%, #000);
+  color: #f5f6fa;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 960px;
+  padding: 24px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2.1rem;
+  letter-spacing: 0.12em;
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: #dcdde1;
+  font-size: 0.95rem;
+}
+
+.card {
+  background: rgba(15, 21, 41, 0.9);
+  border-radius: 18px;
+  padding: 24px 22px 20px;
+  box-shadow: 0 14px 45px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(16px);
+}
+
+.app-footer {
+  text-align: center;
+  margin-top: 12px;
+  color: #7f8fa6;
+  font-size: 0.8rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.description {
+  margin-top: 8px;
+  margin-bottom: 24px;
+  color: #dcdde1;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: none;
+  padding: 10px 24px;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: all 0.16s ease-out;
+  font-weight: 600;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #e1b12c, #fbc531);
+  color: #000;
+  box-shadow: 0 8px 20px rgba(241, 196, 15, 0.45);
+}
+
+.btn.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(241, 196, 15, 0.6);
+}
+
+.btn.secondary {
+  background: rgba(52, 73, 94, 0.9);
+  color: #ecf0f1;
+}
+
+.btn.secondary:hover {
+  background: rgba(72, 92, 114, 1);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.quiz-header {
+  margin-bottom: 14px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #dcdde1;
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(127, 143, 166, 0.3);
+  overflow: hidden;
+}
+
+#progress-bar-inner {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #00a8ff, #9c88ff);
+  transition: width 0.2s ease-out;
+}
+
+.question-area {
+  margin-top: 8px;
+}
+
+.question-meta {
+  font-size: 0.85rem;
+  color: #7f8fa6;
+  margin-bottom: 4px;
+}
+
+.question-area h2 {
+  font-size: 1.2rem;
+  margin: 4px 0 14px;
+}
+
+.options {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.option-item {
+  border-radius: 12px;
+  border: 1px solid rgba(236, 240, 241, 0.08);
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.16s ease-out;
+  background: rgba(30, 39, 46, 0.98);
+  text-align: center;
+}
+
+.option-item:hover {
+  border-color: rgba(52, 152, 219, 0.8);
+  background: rgba(30, 39, 46, 1);
+}
+
+.option-item.selected {
+  border-color: #3498db;
+  background: rgba(52, 152, 219, 0.16);
+  box-shadow: 0 0 0 1px rgba(52, 152, 219, 0.6);
+}
+
+.option-item.correct {
+  border-color: #2ecc71;
+  background: rgba(46, 204, 113, 0.16);
+  box-shadow: 0 0 0 1px rgba(46, 204, 113, 0.7);
+}
+
+.option-item.wrong {
+  border-color: #e74c3c;
+  background: rgba(231, 76, 60, 0.18);
+  box-shadow: 0 0 0 1px rgba(231, 76, 60, 0.7);
+}
+
+.option-label {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.option-text {
+  flex: 1;
+}
+
+.actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* 自动跳题后不再需要“下一题”按钮，直接隐藏 */
+#next-btn {
+  display: none;
+}
+
+.result-main {
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.badge.sss {
+  background: linear-gradient(135deg, #e1b12c, #fbc531);
+  color: #000;
+}
+
+.badge.s {
+  background: linear-gradient(135deg, #9c88ff, #00a8ff);
+}
+
+.badge.a {
+  background: rgba(46, 204, 113, 0.9);
+}
+
+.badge.b {
+  background: rgba(52, 152, 219, 0.8);
+}
+
+.badge.c {
+  background: rgba(149, 165, 166, 0.9);
+}
+
+.result-comment {
+  margin-top: 4px;
+  margin-bottom: 16px;
+  color: #dcdde1;
+}
+
+/* 结算等级评分单独一行的高亮展示 */
+.result-rank-line {
+  margin: 10px 0 12px;
+  text-align: center;
+}
+
+.result-rank-chip {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #000;
+  background: #fff;
+}
+
+.share-tip {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #7ed6df;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 18px 16px 16px;
+  }
+
+  .app-header h1 {
+    font-size: 1.7rem;
+  }
+
+  .question-area h2 {
+    font-size: 1.05rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+

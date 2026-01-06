@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>化石知识测试</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>化石知识测试</h1>
+        <p class="subtitle">基于化石题库的随机10题挑战</p>
+      </header>
+
+      <main class="card" id="quiz-card">
+        <section id="start-screen">
+          <h2>准备好检验你的化石知识了吗？</h2>
+          <p class="description">
+            从题库中随机抽取 <strong>10</strong> 道单选题，按序作答，实时展示进度与得分结果。
+          </p>
+          <button id="start-btn" class="btn primary">开始测试</button>
+        </section>
+
+        <section id="quiz-screen" class="hidden">
+          <div class="quiz-header">
+            <div class="progress-info">
+              <span id="progress-text">第 1 / 10 题</span>
+              <span id="score-text">当前正确：0 题</span>
+            </div>
+            <div class="progress-bar">
+              <div id="progress-bar-inner"></div>
+            </div>
+          </div>
+
+          <div class="question-area">
+            <div class="question-meta">
+              <span id="question-number"></span>
+            </div>
+            <h2 id="question-text"></h2>
+            <ul id="options-list" class="options"></ul>
+          </div>
+
+          <div class="actions">
+            <button id="next-btn" class="btn secondary" disabled>下一题</button>
+          </div>
+        </section>
+
+        <section id="result-screen" class="hidden">
+          <h2>测试结果</h2>
+          <p class="result-main">
+            你的正确率为 <span id="result-correct-count"></span> / 10（
+            <span id="result-percent"></span>%）
+          </p>
+          <p class="result-rank-line">
+            <span id="result-rank-text" class="result-rank-chip"></span>
+          </p>
+          <p id="result-comment" class="result-comment"></p>
+
+          <div class="actions">
+            <button id="retry-btn" class="btn secondary">再测一次</button>
+            <button id="share-btn" class="btn primary">分享成绩</button>
+          </div>
+          <p id="share-tip" class="share-tip hidden">已复制结果到剪贴板，可以粘贴分享给好友~</p>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <small>题库来源：本地 CSV 文件 `quest.csv` · 本页面纯本地运行，无需联网</small>
+      </footer>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+  </html>
+
+
